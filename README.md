@@ -28,6 +28,8 @@ curl http://127.0.0.1:19818/health
 | 已复核教学标注 | `ready-dialect-labels` | 只由当前版次且授权的教材参与评测理想序列。 |
 | 候选排序影子样本 | `compare-shadow-query` | 去重并复查候选授权，按真实排序位置计算每个词的 nDCG 差值。 |
 | 词库影子发布阀 | `resolve-live-gloss` | 逐方言和有效样本重验候选发布阀，失败时线上使用经版权筛过的基线。 |
+| 校时单分段 | `timing-sheet-assignment` | 单号、规范片号或别号同入口查单；按起手顺序切归属，每一时间点只有一名负责老师。 |
+| 校时交活 | `submit-timing-result` | 追加式校时台账，支持 `Idempotency-Key` 重试且同段重交不新增已校工时。 |
 
 在线算法采用分方言 nDCG、违规片段约束和线上影子请求的配对排名差。有效记录、修订证据和操作回执经 SQLite WAL 持久化；命令执行和审计提交在同一事务。接口可用相应 `get-*`、`browse-*` 和 `revisions-*` 命令复核旧值与修订来源。
 

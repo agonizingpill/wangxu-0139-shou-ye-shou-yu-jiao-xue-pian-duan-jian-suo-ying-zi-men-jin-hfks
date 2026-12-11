@@ -1,5 +1,5 @@
 """Operating permissions and route names for the service."""
-from domain import teaching_clips, gloss_queries, gloss_judgments, shadow_rankings, candidate_gates
+from domain import teaching_clips, gloss_queries, gloss_judgments, shadow_rankings, candidate_gates, timing_sheets
 
 ALL = ('admin', 'operator', 'viewer')
 TEAM = ('admin', 'operator')
@@ -41,7 +41,27 @@ OPERATIONS = {
     'revisions-release-gate': (candidate_gates.revisions, TEAM),
     'get-release-gate': (candidate_gates.current, ALL),
     'resolve-live-gloss': (candidate_gates.evaluate, ALL),
+    'register-timing-sheet': (timing_sheets.register_sheet, TEAM),
+    'revise-timing-sheet': (timing_sheets.revise_sheet, TEAM),
+    'withdraw-timing-sheet': (timing_sheets.withdraw_timing_sheet, ADMIN),
+    'browse-timing-sheet': (timing_sheets.browse_sheets, ALL),
+    'revisions-timing-sheet': (timing_sheets.sheet_revisions, TEAM),
+    'get-timing-sheet': (timing_sheets.current_sheet, ALL),
+    'register-timing-segment': (timing_sheets.register_segment, TEAM),
+    'revise-timing-segment': (timing_sheets.revise_segment, TEAM),
+    'withdraw-timing-segment': (timing_sheets.withdraw_segment, ADMIN),
+    'browse-timing-segment': (timing_sheets.browse_segments, ALL),
+    'revisions-timing-segment': (timing_sheets.segment_revisions, TEAM),
+    'get-timing-segment': (timing_sheets.current_segment, ALL),
+    'attach-timing-alias': (timing_sheets.attach_alias, TEAM),
+    'browse-timing-alias': (timing_sheets.list_aliases, ALL),
+    'timing-sheet-assignment': (timing_sheets.assignment, ALL),
+    # 交活需要幂等回执：同一 Idempotency-Key 重试只回放原结果，不新增已校工时。
+    'submit-timing-result': (timing_sheets.submit_result, TEAM),
+    'browse-timing-result': (timing_sheets.browse_results, ALL),
 }
 
 # Mutable evidence, revocations and revisions must be checked on every request.
-NO_REPLAY = frozenset(OPERATIONS)
+# submit-timing-result is deliberately excluded: its service_replies replay is
+# the lost-receipt retry path and its natural key guards the ledger itself.
+NO_REPLAY = frozenset(name for name in OPERATIONS if name != 'submit-timing-result')

@@ -92,6 +92,44 @@
         "preferred": "candidate",
         "release_group": "课堂值班组"
       }
+    ],
+    "timing_sheets": [
+      {
+        "code": "TS-N",
+        "query": "Q-N",
+        "asset": "north-word-master.mp4",
+        "edition": 7,
+        "title": "北区课堂常用词校时单"
+      }
+    ],
+    "timing_segments": [
+      {
+        "code": "SEG-HAND",
+        "sheet": "TS-N",
+        "kind": "hand",
+        "start_ms": 0,
+        "stop_ms": 4000,
+        "teacher": "手形老师"
+      },
+      {
+        "code": "SEG-MOUTH",
+        "sheet": "TS-N",
+        "kind": "mouth",
+        "start_ms": 2000,
+        "stop_ms": 6000,
+        "teacher": "口形老师"
+      }
+    ],
+    "timing_aliases": [
+      {"alias": "HAND-ALIAS-1", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-2", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-3", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-4", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-5", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-6", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-7", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-8", "segment": "SEG-HAND"},
+      {"alias": "HAND-ALIAS-9", "segment": "SEG-HAND"}
     ]
   },
   "steps": [
@@ -153,6 +191,110 @@
       {
         "status": "baseline",
         "clips": []
+      }
+    ],
+    [
+      "挂第九个别号后从别名查校时单，头六秒完整",
+      "timing-sheet-assignment",
+      "viewer",
+      {
+        "code": "HAND-ALIAS-9"
+      },
+      {
+        "status": "timing_assignment",
+        "sheet": "TS-N",
+        "canonical_segment": "SEG-HAND",
+        "coverage_span": [0, 6000]
+      }
+    ],
+    [
+      "同一单号两位老师看到各自归属",
+      "timing-sheet-assignment",
+      "viewer",
+      {
+        "code": "TS-N"
+      },
+      {
+        "status": "timing_assignment",
+        "coverage_span": [0, 6000]
+      }
+    ],
+    [
+      "手形老师交回头四秒",
+      "submit-timing-result",
+      "operator",
+      {
+        "code": "WORK-HAND",
+        "segment": "SEG-HAND",
+        "teacher": "手形老师",
+        "start_ms": 0,
+        "stop_ms": 4000,
+        "work_ms": 4000
+      },
+      {
+        "status": "result_recorded"
+      }
+    ],
+    [
+      "口形老师交回归属内的两秒",
+      "submit-timing-result",
+      "operator",
+      {
+        "code": "WORK-MOUTH",
+        "segment": "SEG-MOUTH",
+        "teacher": "口形老师",
+        "start_ms": 4000,
+        "stop_ms": 6000,
+        "work_ms": 2000
+      },
+      {
+        "status": "result_recorded"
+      }
+    ],
+    [
+      "交活回执丢失后原样重试，不新增工时",
+      "submit-timing-result",
+      "operator",
+      {
+        "code": "WORK-MOUTH",
+        "segment": "SEG-MOUTH",
+        "teacher": "口形老师",
+        "start_ms": 4000,
+        "stop_ms": 6000,
+        "work_ms": 2000
+      },
+      {
+        "status": "result_replayed",
+        "code": "WORK-MOUTH"
+      }
+    ],
+    [
+      "勘误把口形收尾改到第七秒",
+      "revise-timing-segment",
+      "operator",
+      {
+        "code": "SEG-MOUTH",
+        "if_revision": 1,
+        "sheet": "TS-N",
+        "kind": "mouth",
+        "start_ms": 2000,
+        "stop_ms": 7000,
+        "teacher": "口形老师"
+      },
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "原六秒归属不变，新一秒落入口形待校段",
+      "timing-sheet-assignment",
+      "viewer",
+      {
+        "code": "SEG-MOUTH"
+      },
+      {
+        "status": "timing_assignment",
+        "coverage_span": [0, 7000]
       }
     ]
   ]
